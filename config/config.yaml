@@ -1,0 +1,9 @@
+data_path: data/raw/cancer_regression.csv
+processed_data_path: data/processed/test_data.csv
+
+target: target_deathrate
+
+test_size: 0.2
+random_state: 42
+
+model: xgboost

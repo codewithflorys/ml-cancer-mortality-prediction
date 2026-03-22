@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+# data
+data/raw/*
+data/processed/*.csv
+
+# models
+models/*.pkl
+
+# reports
+reports/*.csv
+
+# system
+.DS_Store
+Thumbs.db
