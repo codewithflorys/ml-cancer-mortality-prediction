@@ -43,6 +43,41 @@ It includes socio-economic, demographic, and health-related features at the coun
 
 ---
 
+## Data & Model Availability
+
+The dataset and generated artifacts are **not included** in this repository.
+
+The following files are intentionally excluded:
+
+* data/raw/cancer_regression.csv
+* data/processed/test_data.csv
+* models/model.pkl
+* reports/predictions.csv
+
+### Why?
+
+These files are excluded to ensure:
+
+* Reproducibility of the pipeline
+* Lightweight repository size
+* Compliance with best practices in machine learning projects
+
+### How to use
+
+1. Download the dataset from:
+   https://data.world/exercises/linear-regression-exercise-1
+
+2. Place it in:
+   data/raw/
+
+3. Run the pipeline to regenerate:
+
+   * processed data
+   * trained models
+   * predictions
+
+---
+
 ## Objectives
 
 * Build a reusable and modular ML pipeline
@@ -74,14 +109,18 @@ minimize (1/n) Σ (yᵢ - f(xᵢ))²
 ### Pipeline Design
 
 * Data preprocessing (handling missing values)
+
 * Feature engineering
+
 * ColumnTransformer (scaling + encoding)
+
 * Model training:
 
   * Linear Regression
   * Random Forest
   * Gradient Boosting
   * XGBoost
+
 * Model selection using R², RMSE, and MAE
 
 ---
@@ -141,8 +180,10 @@ Higher variance indicates lower confidence in predictions.
 
 ## Project Structure
 
-```plaintext
 ml-cancer-mortality-prediction/
+│
+├── config/
+│   └── config.yaml
 │
 ├── data/
 │   ├── raw/
@@ -150,13 +191,11 @@ ml-cancer-mortality-prediction/
 │   └── input/
 │
 ├── models/
-│   └── model.pkl
 │
 ├── notebooks/
 │   └── cancer_mortality_prediction_pipeline.ipynb
 │
 ├── reports/
-│   └── predictions.csv
 │
 ├── src/
 │   ├── data_preprocessing.py
@@ -172,7 +211,6 @@ ml-cancer-mortality-prediction/
 │
 ├── requirements.txt
 └── README.md
-```
 
 ---
 
@@ -180,7 +218,7 @@ ml-cancer-mortality-prediction/
 
 The project includes:
 
-`notebooks/cancer_mortality_prediction_pipeline.ipynb`
+notebooks/cancer_mortality_prediction_pipeline.ipynb
 
 It provides:
 
@@ -195,47 +233,31 @@ It provides:
 
 ### Install dependencies
 
-```bash
 pip install -r requirements.txt
-```
-
-Place dataset in:
-
-```plaintext
-data/raw/
-```
 
 ---
 
 ### Training
 
-```bash
 python -m src.train
-```
 
 ---
 
 ### Evaluation
 
-```bash
 python -m src.evaluate
-```
 
 ---
 
 ### Ablation Study
 
-```bash
 python -m src.ablation_study
-```
 
 ---
 
 ### Error Analysis
 
-```bash
 python -m src.error_analysis
-```
 
 ---
 
@@ -243,84 +265,70 @@ python -m src.error_analysis
 
 Create:
 
-```plaintext
 data/input/test_input.csv
-```
 
 Run:
 
-```bash
 python -m src.predict --input data/input/test_input.csv
-```
 
 Output:
 
-```plaintext
 reports/predictions.csv
-```
 
 ---
 
 ## API
 
-```bash
 python -m uvicorn src.api:app --reload
-```
 
 Open:
 
-```plaintext
 http://127.0.0.1:8000/docs
-```
 
 ---
 
 ### Example API Input
 
-```json
 {
-  "avganncount": 200,
-  "avgdeathsperyear": 150,
-  "incidencerate": 450,
-  "medincome": 50000,
-  "popest2015": 100000,
-  "povertypercent": 12,
-  "studypercap": 200,
-  "binnedinc": "(45000, 48000]",
-  "medianage": 38,
-  "medianagemale": 37,
-  "medianagefemale": 39,
-  "geography": "SomeCounty",
-  "percentmarried": 0.5,
-  "pctnohs18_24": 10,
-  "pcths18_24": 40,
-  "pctsomecol18_24": 30,
-  "pctbachdeg18_24": 20,
-  "pcths25_over": 80,
-  "pctbachdeg25_over": 30,
-  "pctemployed16_over": 60,
-  "pctunemployed16_over": 5,
-  "pctprivatecoverage": 70,
-  "pctprivatecoveragealone": 50,
-  "pctempprivcoverage": 60,
-  "pctpubliccoverage": 30,
-  "pctpubliccoveragealone": 20,
-  "pctwhite": 80,
-  "pctblack": 10,
-  "pctasian": 5,
-  "pctotherrace": 5,
-  "pctmarriedhouseholds": 60,
-  "birthrate": 12
+"avganncount": 200,
+"avgdeathsperyear": 150,
+"incidencerate": 450,
+"medincome": 50000,
+"popest2015": 100000,
+"povertypercent": 12,
+"studypercap": 200,
+"binnedinc": "(45000, 48000]",
+"medianage": 38,
+"medianagemale": 37,
+"medianagefemale": 39,
+"geography": "SomeCounty",
+"percentmarried": 0.5,
+"pctnohs18_24": 10,
+"pcths18_24": 40,
+"pctsomecol18_24": 30,
+"pctbachdeg18_24": 20,
+"pcths25_over": 80,
+"pctbachdeg25_over": 30,
+"pctemployed16_over": 60,
+"pctunemployed16_over": 5,
+"pctprivatecoverage": 70,
+"pctprivatecoveragealone": 50,
+"pctempprivcoverage": 60,
+"pctpubliccoverage": 30,
+"pctpubliccoveragealone": 20,
+"pctwhite": 80,
+"pctblack": 10,
+"pctasian": 5,
+"pctotherrace": 5,
+"pctmarriedhouseholds": 60,
+"birthrate": 12
 }
-```
 
 ---
 
-### Client
+## Client
 
-```bash
 python -m src.client
-```
 
 ---
 
