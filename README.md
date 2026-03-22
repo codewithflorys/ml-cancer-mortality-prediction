@@ -180,6 +180,7 @@ Higher variance indicates lower confidence in predictions.
 
 ## Project Structure
 
+```
 ml-cancer-mortality-prediction/
 │
 ├── config/
@@ -211,6 +212,7 @@ ml-cancer-mortality-prediction/
 │
 ├── requirements.txt
 └── README.md
+```
 
 ---
 
@@ -289,6 +291,7 @@ http://127.0.0.1:8000/docs
 
 ### Example API Input
 
+```json
 {
 "avganncount": 200,
 "avgdeathsperyear": 150,
@@ -323,6 +326,8 @@ http://127.0.0.1:8000/docs
 "pctmarriedhouseholds": 60,
 "birthrate": 12
 }
+...
+```
 
 ---
 
